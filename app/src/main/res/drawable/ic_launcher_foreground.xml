@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle glowing gold halo ring inside 66dp safe zone -->
+    <path
+        android:pathData="M54,24 A30,30 0 1,1 53.99,24 Z"
+        android:strokeWidth="2.2"
+        android:strokeColor="#55F59E0B"
+        android:fillColor="#00000000" />
+    <!-- Royal Crown Silhouette -->
+    <path
+        android:pathData="M33,44 L36,30 L45,38 L54,27 L63,38 L72,30 L75,44 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="33"
+                android:startY="27"
+                android:endX="75"
+                android:endY="44">
+                <item android:offset="0.0" android:color="#FFFDE68A" />
+                <item android:offset="0.5" android:color="#FFF59E0B" />
+                <item android:offset="1.0" android:color="#FFD97706" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Crown Base Band -->
+    <path
+        android:pathData="M33,45 H75 V49 H33 Z"
+        android:fillColor="#FBBF24" />
+    <!-- 3D Rounded Die Body -->
+    <path
+        android:pathData="M38,52 H70 A5,5 0 0,1 75,57 V75 A5,5 0 0,1 70,80 H38 A5,5 0 0,1 33,75 V57 A5,5 0 0,1 38,52 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="33"
+                android:startY="52"
+                android:endX="75"
+                android:endY="80">
+                <item android:offset="0.0" android:color="#FFFFFF" />
+                <item android:offset="1.0" android:color="#CBD5E1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Die Royal Pips (5-face) -->
+    <path android:pathData="M43,58 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" android:fillColor="#1E1B4B" />
+    <path android:pathData="M65,58 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" android:fillColor="#1E1B4B" />
+    <path android:pathData="M54,66 m-3.0,0 a3.0,3.0 0 1,0 6.0,0 a3.0,3.0 0 1,0 -6.0,0" android:fillColor="#D97706" />
+    <path android:pathData="M43,74 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" android:fillColor="#1E1B4B" />
+    <path android:pathData="M65,74 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" android:fillColor="#1E1B4B" />
+</vector>

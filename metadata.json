@@ -1,0 +1,6 @@
+{
+  "name": "Ludo Royale",
+  "description": "Premium 3D multiplayer Ludo gaming app with real-time rooms, classic 4-player rules, compliance-first promotional wallet, leaderboards, and player profiles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

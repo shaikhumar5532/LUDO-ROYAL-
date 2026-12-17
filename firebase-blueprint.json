@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated player profile, XP progression, promotional wallet balance, KYC verification status, and responsible gaming limits.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "username": { "type": "string", "description": "Display handle (2-30 chars)." },
+        "email": { "type": "string", "description": "PII email address (owner/admin readable only)." },
+        "avatarId": { "type": "string", "description": "Selected royal avatar identifier." },
+        "level": { "type": "integer", "description": "Current player crown level (>= 1)." },
+        "xp": { "type": "integer", "description": "Total accumulated experience points." },
+        "totalGames": { "type": "integer", "description": "Total matches completed." },
+        "wins": { "type": "integer", "description": "Total matches won." },
+        "losses": { "type": "integer", "description": "Total matches lost." },
+        "promotionalCoins": { "type": "integer", "description": "Non-withdrawable promotional Royale Coins balance." },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["UNVERIFIED", "EMAIL_VERIFIED", "KYC_PENDING", "VERIFIED"],
+          "description": "Account compliance verification tier."
+        },
+        "ageConfirmed": { "type": "boolean", "description": "User confirmed 18+ eligibility." },
+        "dailyCoinLimit": { "type": "integer", "description": "Responsible gaming daily promotional coin limit." },
+        "dailyTimeLimitMinutes": { "type": "integer", "description": "Responsible gaming daily session limit in minutes." },
+        "selfExcludedUntilEpochMs": { "type": "integer", "description": "Epoch ms until self-exclusion expires (0 if active)." },
+        "lastDailyClaimDay": { "type": "string", "description": "YYYY-MM-DD UTC date string of last daily login reward claim." },
+        "dailyStreak": { "type": "integer", "description": "Current daily streak count (0-7)." },
+        "unlockedAchievements": { "type": "array", "description": "List of unlocked achievement IDs (max 30)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update." }
+      },
+      "required": [
+        "userId", "username", "email", "avatarId", "level", "xp",
+        "totalGames", "wins", "losses", "promotionalCoins",
+        "verificationStatus", "ageConfirmed", "dailyCoinLimit",
+        "dailyTimeLimitMinutes", "selfExcludedUntilEpochMs",
+        "lastDailyClaimDay", "dailyStreak", "unlockedAchievements",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable promotional coin ledger transaction.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "idempotencyKey": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["DAILY_REWARD", "ACHIEVEMENT_BONUS", "PROMO_GRANT", "MATCH_ENTRY", "MATCH_REWARD", "ADJUSTMENT"]
+        },
+        "amount": { "type": "integer" },
+        "balanceAfter": { "type": "integer" },
+        "currency": { "type": "string", "enum": ["PROMO_COINS"] },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "idempotencyKey", "type", "amount", "balanceAfter", "currency", "description", "createdAt"]
+    },
+    "MatchHistoryEntry": {
+      "title": "MatchHistoryEntry",
+      "description": "Immutable player match result summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "mode": { "type": "string", "enum": ["QUICK_MATCH", "FRIENDS", "PRIVATE", "PRACTICE"] },
+        "playerColor": { "type": "string", "enum": ["RED", "GREEN", "YELLOW", "BLUE"] },
+        "winnerColor": { "type": "string", "enum": ["RED", "GREEN", "YELLOW", "BLUE"] },
+        "won": { "type": "boolean" },
+        "xpEarned": { "type": "integer" },
+        "coinsEarned": { "type": "integer" },
+        "totalTurns": { "type": "integer" },
+        "capturesMade": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "roomId", "mode", "playerColor", "winnerColor", "won", "xpEarned", "coinsEarned", "totalTurns", "capturesMade", "createdAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Non-PII public leaderboard projection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "avatarId": { "type": "string" },
+        "level": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "totalGames": { "type": "integer" },
+        "dailyXp": { "type": "integer" },
+        "weeklyXp": { "type": "integer" },
+        "monthlyXp": { "type": "integer" },
+        "publicProfile": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "avatarId", "level", "xp", "wins", "totalGames", "dailyXp", "weeklyXp", "monthlyXp", "publicProfile", "updatedAt"]
+    },
+    "GameRoom": {
+      "title": "GameRoom",
+      "description": "Real-time multiplayer Ludo room state.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string" },
+        "hostUid": { "type": "string" },
+        "mode": { "type": "string", "enum": ["QUICK_MATCH", "FRIENDS", "PRIVATE"] },
+        "privateRoom": { "type": "boolean" },
+        "maxPlayers": { "type": "integer" },
+        "status": { "type": "string", "enum": ["WAITING", "ACTIVE", "FINISHED", "CANCELLED"] },
+        "memberUids": { "type": "array" },
+        "seatUids": { "type": "array" },
+        "seatNames": { "type": "array" },
+        "seatAvatars": { "type": "array" },
+        "tokens": { "type": "array" },
+        "currentTurnColor": { "type": "string", "enum": ["RED", "GREEN", "YELLOW", "BLUE"] },
+        "turnPhase": { "type": "string", "enum": ["ROLL", "MOVE", "FINISHED"] },
+        "lastDiceValue": { "type": "integer" },
+        "diceHash": { "type": "string" },
+        "consecutiveSixes": { "type": "integer" },
+        "turnSequence": { "type": "integer" },
+        "winnerColor": { "type": "string" },
+        "turnDeadlineEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomCode", "hostUid", "mode", "privateRoom", "maxPlayers", "status",
+        "memberUids", "seatUids", "seatNames", "seatAvatars", "tokens",
+        "currentTurnColor", "turnPhase", "lastDiceValue", "diceHash",
+        "consecutiveSixes", "turnSequence", "winnerColor", "turnDeadlineEpochMs",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "GameMoveEvent": {
+      "title": "GameMoveEvent",
+      "description": "Immutable dice & move audit event inside a multiplayer room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "moveNumber": { "type": "integer" },
+        "playerColor": { "type": "string", "enum": ["RED", "GREEN", "YELLOW", "BLUE"] },
+        "actionType": { "type": "string", "enum": ["ROLL", "MOVE", "PASS", "TIMEOUT", "FINISH"] },
+        "diceValue": { "type": "integer" },
+        "diceHash": { "type": "string" },
+        "tokenIndex": { "type": "integer" },
+        "fromPos": { "type": "integer" },
+        "toPos": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "actorUid", "memberUids", "moveNumber", "playerColor", "actionType", "diceValue", "diceHash", "tokenIndex", "fromPos", "toPos", "createdAt"]
+    },
+    "JurisdictionRule": {
+      "title": "JurisdictionRule",
+      "description": "Compliance-first jurisdiction policy controlling free-to-play vs regulated modes.",
+      "type": "object",
+      "properties": {
+        "regionCode": { "type": "string" },
+        "regionName": { "type": "string" },
+        "realMoneyEnabled": { "type": "boolean" },
+        "paidMatchesEnabled": { "type": "boolean" },
+        "withdrawalsEnabled": { "type": "boolean" },
+        "freeToPlayOnly": { "type": "boolean" },
+        "minAge": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["regionCode", "regionName", "realMoneyEnabled", "paidMatchesEnabled", "withdrawalsEnabled", "freeToPlayOnly", "minAge", "active", "notes", "updatedAt"]
+    },
+    "AuditLogEntry": {
+      "title": "AuditLogEntry",
+      "description": "Immutable compliance and security audit event.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["AUTH", "COMPLIANCE", "FAIR_PLAY", "WALLET", "ADMIN"] },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "action", "details", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Role-based admin authorization record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "role": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "active", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserAccount" },
+      "description": "Owner-isolated player account, stats, wallet balance, and responsible gaming settings."
+    },
+    "/users/{userId}/wallet_transactions/{txId}": {
+      "schema": { "$ref": "WalletTransaction" },
+      "description": "Immutable promotional coin ledger entries."
+    },
+    "/users/{userId}/match_history/{matchId}": {
+      "schema": { "$ref": "MatchHistoryEntry" },
+      "description": "Player match result records."
+    },
+    "/leaderboards/{userId}": {
+      "schema": { "$ref": "LeaderboardEntry" },
+      "description": "Public non-PII player rankings."
+    },
+    "/game_rooms/{roomId}": {
+      "schema": { "$ref": "GameRoom" },
+      "description": "Real-time multiplayer Ludo rooms and authoritative state."
+    },
+    "/game_rooms/{roomId}/moves/{moveId}": {
+      "schema": { "$ref": "GameMoveEvent" },
+      "description": "Immutable dice and token move audit trail per room."
+    },
+    "/jurisdiction_rules/{regionCode}": {
+      "schema": { "$ref": "JurisdictionRule" },
+      "description": "Regional compliance & free-to-play policy rules."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "AuditLogEntry" },
+      "description": "Immutable security and compliance audit logs."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "AdminRecord" },
+      "description": "Admin role registry."
+    }
+  }
+}
